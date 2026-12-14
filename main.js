@@ -4,13 +4,13 @@ import { Sky } from 'three/addons/objects/Sky.js';
 
 // ---------- Easy-to-tweak settings ----------
 const SETTINGS = {
-  exposure: 0.6,
-  sunIntensity: 3.2,
-  skyLight: 1.0,
+  exposure: 0.7,
+  sunIntensity: 2.8,
+  skyLight: 1.9,
   sunElevation: 38,
   sunAzimuth: 140,
-  fenceHalfW: 15,
-  fenceHalfD: 12,
+  fenceHalfW: 20,
+  fenceHalfD: 15,
   treeCount: 45,
 };
 
@@ -59,10 +59,10 @@ document.body.appendChild(renderer.domElement);
 
 // ---------- Scene, camera ----------
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0xcfe3f5, 0.0045);
+scene.fog = new THREE.FogExp2(0xbcd8f2, 0.0022);
 
 const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.5, 20000);
-camera.position.set(28, 14, 32);
+camera.position.set(28, 8, 34);
 
 // ---------- Sky + sun ----------
 const sky = new Sky();
@@ -76,7 +76,7 @@ const sunDir = new THREE.Vector3().setFromSphericalCoords(
 );
 const u = sky.material.uniforms;
 u.turbidity.value = 4;
-u.rayleigh.value = 2;
+u.rayleigh.value = 3;
 u.mieCoefficient.value = 0.005;
 u.mieDirectionalG.value = 0.8;
 u.sunPosition.value.copy(sunDir);
@@ -151,7 +151,7 @@ const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 1 
 const leafMats = [0x3f7d34, 0x4a8a3a, 0x376b2e].map(
   c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 })
 );
-const pineMat = new THREE.MeshStandardMaterial({ color: 0x2d5a3a, roughness: 0.9 });
+const pineMat = new THREE.MeshStandardMaterial({ color: 0x3a7048, roughness: 0.9 });
 
 const trunkGeo = new THREE.CylinderGeometry(0.25, 0.4, 3, 8);
 const blobGeoL = new THREE.IcosahedronGeometry(1.8, 2);
@@ -192,7 +192,7 @@ function makePineTree() {
 
 {
   const placed = [];
-  const fenceR = 22;
+  const fenceR = 30;
   let attempts = 0;
   while (placed.length < SETTINGS.treeCount && attempts++ < 2000) {
     const a = rand() * Math.PI * 2;
@@ -214,8 +214,8 @@ function makePineTree() {
   const woodMats = [0x8b5e34, 0x7d5430, 0x96693c].map(
     c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 })
   );
-  const postGeo = new THREE.BoxGeometry(0.2, 1.3, 0.2);
-  const railGeo = new THREE.BoxGeometry(1, 0.1, 0.06);
+  const postGeo = new THREE.BoxGeometry(0.28, 1.6, 0.28);
+  const railGeo = new THREE.BoxGeometry(1, 0.14, 0.08);
 
   const W = SETTINGS.fenceHalfW, D = SETTINGS.fenceHalfD;
   const corners = [[-W, -D], [W, -D], [W, D], [-W, D]];
@@ -236,7 +236,7 @@ function makePineTree() {
 
       if (!(inGap(px, pz) && Math.abs(px) < 1)) {
         const post = new THREE.Mesh(postGeo, woodMats[Math.floor(rand() * 3)]);
-        post.position.set(px, 0.6, pz);
+        post.position.set(px, 0.75, pz);
         post.scale.y = 0.95 + rand() * 0.15;
         post.rotation.y = rand() * 0.2;
         post.castShadow = post.receiveShadow = true;
@@ -245,7 +245,7 @@ function makePineTree() {
 
       if (!inGap(mx, mz)) {
         const segLen = len / n;
-        for (const h of [0.42, 0.9]) {
+        for (const h of [0.5, 1.1]) {
           const rail = new THREE.Mesh(railGeo, woodMats[Math.floor(rand() * 3)]);
           rail.scale.x = segLen;
           rail.position.set(mx, h, mz);
@@ -261,7 +261,7 @@ function makePineTree() {
 
 // ---------- Camera controls ----------
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 1.5, 0);
+controls.target.set(0, 3, 0);
 controls.enableDamping = true;
 controls.dampingFactor = 0.07;
 controls.minDistance = 4;
